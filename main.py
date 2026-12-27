@@ -8,6 +8,8 @@ the speaker treats that number as a relationship ultimatum -- as if the
 phone itself were filing for divorce over being drained. The humour comes
 from blaming the phone's low battery on the owner's screen addiction and
 personifying the battery as a fed-up partner walking out.
+The one-liner lands because the reader expects a tech tip and gets a
+breakup note instead -- the battery is the one leaving, not the owner.
 """
 
 import os
