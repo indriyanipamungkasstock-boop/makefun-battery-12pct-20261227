@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Battery at 12 Percent: The Funniest One-Line Excuse — make.fun entry.
+"""Battery at 12 Percent: The Funniest One-Line Excuse.
 
-Writes one original one-line excuse from a phone battery dying at
-12 percent to /output/entry.txt.
+Writes the single entry line to /output/entry.txt.
 
-The joke: the battery is not failing, it is quitting — it has read
-the owner's screen time report and is filing for divorce. The 12%
-is not a malfunction, it is a deliberate walkout after witnessing
-hours of doomscrolling. The last word, "divorce", does the work:
-a battery ending a relationship with its owner.
+The joke: the phone's screen time report shows the battery at 12%, and
+the speaker treats that number as a relationship ultimatum -- as if the
+phone itself were filing for divorce over being drained. The humour comes
+from blaming the phone's low battery on the owner's screen addiction and
+personifying the battery as a fed-up partner walking out.
 """
 
 import os
 
 ENTRY = "I saw your screen time report. Twelve percent is me filing for divorce."
+OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(ENTRY)
+def format_entry() -> str:
+    """Return the entry line with its terminating newline."""
+    return ENTRY + "\n"
+
+
+def write_entry() -> None:
+    """Create the output directory and write the entry line."""
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(format_entry())
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
